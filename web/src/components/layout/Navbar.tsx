@@ -1,107 +1,90 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { ScrollLink } from "../ui/ScrollLink";
-import { useScroll } from "./SmoothScroll";
-import { EASE, MQ, ScrollTrigger, gsap } from "../../lib/animations";
 import { company, contact } from "../../data/company";
 
 export const navLinks = [
-  { href: "#company", label: "Company" },
+  { href: "#products", label: "Products" },
+  { href: "#about", label: "About us" },
   { href: "#infrastructure", label: "Infrastructure" },
-  { href: "#capabilities", label: "Capabilities" },
   { href: "#quality", label: "Quality" },
   { href: "#industries", label: "Industries" },
-  { href: "#gallery", label: "Gallery" },
+  { href: "#contact", label: "Contact" },
 ] as const;
 
+export function Logo({ light = false }: { light?: boolean }) {
+  return (
+    <span className="flex items-center gap-3">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] bg-brand text-[13px] font-extrabold tracking-wide text-white">JTS</span>
+      <span className="leading-tight">
+        <span className={`block text-[15px] font-bold ${light ? "text-white" : "text-ink"}`}>JTS Multi Engineering</span>
+        <span className={`block text-xs ${light ? "text-white/60" : "text-muted"}`}>Solutions · Est. {company.established}</span>
+      </span>
+    </span>
+  );
+}
+
 export function Navbar() {
-  const bar = useRef<HTMLElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
-  const { lock, unlock } = useScroll();
+  const toggle = useRef<HTMLButtonElement>(null);
 
-  // Solid background after the hero edge; hide while scrolling down, return on scroll up.
-  useEffect(() => {
-    const el = bar.current;
-    if (!el) return;
-    const st = ScrollTrigger.create({
-      start: 0,
-      end: "max",
-      onUpdate: (self) => {
-        const y = self.scroll();
-        setSolid(y > 40);
-        if (!window.matchMedia(MQ.motion).matches) return;
-        const hide = self.direction === 1 && y > window.innerHeight * 0.6;
-        gsap.to(el, { yPercent: hide ? -100 : 0, duration: 0.6, ease: EASE.out, overwrite: true });
-      },
-    });
-    return () => st.kill();
-  }, []);
-
-  // Mobile menu: lock scroll, stagger links in, Esc closes, focus returns to the toggle.
+  // Mobile menu: Esc closes and returns focus to the toggle; closes when the viewport grows to desktop.
   useEffect(() => {
     if (!open) return;
-    lock();
-    const p = panel.current;
-    if (p && window.matchMedia(MQ.motion).matches) {
-      gsap.fromTo(p, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.8, ease: EASE.inOut });
-      // opacity, not autoAlpha: hidden links could not take focus.
-      gsap.from(p.querySelectorAll("[data-menu-item]"), { yPercent: 100, opacity: 0, duration: 1, ease: EASE.out, stagger: 0.06, delay: 0.25 });
-    }
-    p?.querySelector<HTMLElement>("a")?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    };
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onMq = () => mq.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
-    const btn = toggle.current;
+    mq.addEventListener("change", onMq);
     return () => {
       window.removeEventListener("keydown", onKey);
-      unlock();
-      btn?.focus();
+      mq.removeEventListener("change", onMq);
     };
-  }, [open, lock, unlock]);
-
-  // Close the mobile menu when the viewport grows to desktop.
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const onChange = () => mq.matches && setOpen(false);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+  }, [open]);
 
   return (
     <>
-      <header
-        ref={bar}
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${
-          solid || open ? "border-b border-paper/10 bg-ink/85 backdrop-blur-md" : "border-b border-transparent"
-        }`}
-      >
-        <nav aria-label="Primary" className="mx-auto flex h-[72px] max-w-[1600px] items-center gap-6 px-5 md:px-10">
-          <ScrollLink href="#top" className="mr-auto flex items-center gap-3" onNavigate={() => setOpen(false)}>
-            <span className="grid h-9 w-9 place-items-center border border-accent font-display text-[11px] font-bold tracking-wider">JTS</span>
-            <span className="leading-tight">
-              <span className="block font-display text-sm font-semibold tracking-tight">JTS Multi Engineering</span>
-              <span className="eyebrow block !text-[9px] text-fog">Solutions · Est. {company.established}</span>
-            </span>
+      {/* Utility bar */}
+      <div className="hidden border-b border-line bg-mist text-[13px] text-body md:block">
+        <div className="container-page flex h-10 items-center gap-6">
+          <span className="mr-auto flex items-center gap-2">
+            <MapPin size={14} aria-hidden className="text-brand" />
+            {company.location}
+          </span>
+          <a href={contact.phones[0].href} className="flex items-center gap-2 hover:text-brand">
+            <Phone size={14} aria-hidden className="text-brand" />
+            {contact.phones[0].display}
+          </a>
+          <a href={`mailto:${contact.email}`} className="flex items-center gap-2 hover:text-brand">
+            <Mail size={14} aria-hidden className="text-brand" />
+            {contact.email}
+          </a>
+        </div>
+      </div>
+
+      <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
+        <nav aria-label="Primary" className="container-page flex h-[72px] items-center gap-6">
+          <ScrollLink href="#top" className="mr-auto" onNavigate={() => setOpen(false)} aria-label="JTS Multi Engineering Solutions, back to top">
+            <Logo />
           </ScrollLink>
 
           <ul className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((l) => (
+            {navLinks.slice(0, -1).map((l) => (
               <li key={l.href}>
-                <ScrollLink href={l.href} className="group relative px-3 py-2 text-sm text-paper/80 transition-colors hover:text-paper">
+                <ScrollLink href={l.href} className="rounded-[3px] px-3 py-2 text-[15px] font-medium text-ink hover:bg-mist hover:text-brand">
                   {l.label}
-                  <span className="absolute inset-x-3 bottom-1 h-px origin-left scale-x-0 bg-accent transition-transform duration-500 ease-(--ease-expo) group-hover:scale-x-100" />
                 </ScrollLink>
               </li>
             ))}
           </ul>
 
-          <ScrollLink
-            href="#contact"
-            className="group hidden h-11 items-center gap-2 bg-accent px-5 text-sm font-semibold text-ink transition-colors hover:bg-paper lg:flex"
-          >
-            Contact Us <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+          <ScrollLink href="#contact" className="btn btn-primary hidden lg:inline-flex">
+            Request a quote
           </ScrollLink>
 
           <button
@@ -110,50 +93,37 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-11 items-center gap-2 px-1 font-mono text-xs uppercase tracking-[0.2em] lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-[3px] border border-line text-ink lg:hidden"
           >
-            {open ? "Close" : "Menu"}
-            {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
           </button>
         </nav>
-      </header>
 
-      {open && (
-        <div
-          ref={panel}
-          id="mobile-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site menu"
-          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink px-5 pb-8 pt-24 md:px-10 lg:hidden"
-        >
-          <ul className="border-t border-paper/10">
-            {[...navLinks, { href: "#contact", label: "Contact" } as const].map((l, i) => (
-              <li key={l.href} className="overflow-hidden border-b border-paper/10">
-                <ScrollLink
-                  data-menu-item
-                  href={l.href}
-                  onNavigate={() => setOpen(false)}
-                  className="flex items-baseline gap-4 py-4 font-display text-[clamp(1.75rem,8vw,3rem)] font-semibold tracking-tight"
-                >
-                  <span className="eyebrow tnum text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  {l.label}
-                </ScrollLink>
-              </li>
-            ))}
-          </ul>
-          <div data-menu-item className="mt-auto pt-10 font-mono text-sm text-fog">
-            {contact.phones.map((p) => (
-              <a key={p.href} href={p.href} className="block py-1 hover:text-paper">
-                {p.display}
+        {open && (
+          <div id="mobile-menu" className="border-t border-line bg-white lg:hidden">
+            <ul className="container-page py-2">
+              {navLinks.map((l) => (
+                <li key={l.href} className="border-b border-line last:border-0">
+                  <ScrollLink href={l.href} onNavigate={() => setOpen(false)} className="block py-3.5 text-base font-medium text-ink">
+                    {l.label}
+                  </ScrollLink>
+                </li>
+              ))}
+            </ul>
+            <div className="container-page space-y-1 pb-5 text-sm">
+              {contact.phones.map((p) => (
+                <a key={p.href} href={p.href} className="flex items-center gap-2 py-1 text-body">
+                  <Phone size={14} aria-hidden className="text-brand" /> {p.display}
+                </a>
+              ))}
+              <a href={`mailto:${contact.email}`} className="flex items-center gap-2 break-all py-1 text-body">
+                <Mail size={14} aria-hidden className="text-brand" /> {contact.email}
               </a>
-            ))}
-            <a href={`mailto:${contact.email}`} className="block break-all py-1 hover:text-paper">
-              {contact.email}
-            </a>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </header>
     </>
   );
 }

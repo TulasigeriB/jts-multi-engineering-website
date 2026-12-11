@@ -3,7 +3,7 @@ import { useScroll } from "../layout/SmoothScroll";
 
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & { href: `#${string}`; onNavigate?: () => void };
 
-/** In-page link: smooth scroll via Lenis, then moves keyboard focus to the target section. */
+/** In-page link: scrolls to the section, then moves keyboard focus to it. */
 export function ScrollLink({ href, onNavigate, onClick, children, ...rest }: Props) {
   const { scrollTo } = useScroll();
 
@@ -20,7 +20,7 @@ export function ScrollLink({ href, onNavigate, onClick, children, ...rest }: Pro
       target.focus({ preventScroll: true });
     };
     if (onNavigate) {
-      // Let the caller close its overlay and release the scroll lock first.
+      // Let the caller close its menu first.
       onNavigate();
       setTimeout(go, 0);
     } else {

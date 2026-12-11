@@ -60,7 +60,7 @@ interface Options {
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-/** Owns the WebGL renderer for the hero. Renders only while on screen. */
+/** Owns the WebGL renderer for the 3D product viewer. Renders only while on screen. */
 export class ProductScene {
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
@@ -69,7 +69,7 @@ export class ProductScene {
   private holders: THREE.Group[];
   private active = 0;
   private state: SceneState = initialState();
-  private intro = 0;
+  private intro = 1;
   private yaw = 0;
   private yawTarget = 0;
   private dragging = false;
@@ -119,13 +119,13 @@ export class ProductScene {
       }
     });
 
-    this.scene.fog = new THREE.Fog(0x0b0d10, 16, 34);
+    this.scene.fog = new THREE.Fog(0x0f172a, 16, 34);
 
     const key = new THREE.DirectionalLight("#fff1e0", 1.4);
     key.position.set(6, 9, 7);
     const rim = new THREE.DirectionalLight("#e0652a", 0.9);
     rim.position.set(-7, 3, -6);
-    const fill = new THREE.HemisphereLight("#cfd6df", "#0b0d10", 0.35);
+    const fill = new THREE.HemisphereLight("#cfd6df", "#0f172a", 0.45);
     this.scene.add(key, rim, fill);
 
     const brushed = brushedTexture();
@@ -222,15 +222,11 @@ export class ProductScene {
     this.width = w;
     this.height = h;
     this.renderer.setSize(w, h);
-    this.camera.aspect = w / h;
-    // Breakpoints follow the CSS ones (viewport width, scrollbar included)
-    const vw = window.innerWidth;
-    // Desktop: shift the model to the right of the copy. Mobile: lift it above the copy.
-    if (vw >= 1024) this.camera.setViewOffset(w, h, -w * (vw < 1280 ? 0.25 : 0.2), 0, w, h);
-    else this.camera.setViewOffset(w, h, 0, h * 0.26, w, h);
+    const aspect = w / h;
+    this.camera.aspect = aspect;
     this.camera.updateProjectionMatrix();
-    // Smaller screens pull the camera back, so push the fog back with it
-    this.distScale = vw < 640 ? 1.85 : vw < 1024 ? 1.35 : vw < 1280 ? 1.2 : 1;
+    // Narrow or square stages pull the camera back so the whole model fits; the fog moves back with it
+    this.distScale = aspect < 1 ? 1.7 : aspect < 1.35 ? 1.25 : 1;
     const fog = this.scene.fog as THREE.Fog;
     fog.near = 18 * this.distScale;
     fog.far = 40 * this.distScale;

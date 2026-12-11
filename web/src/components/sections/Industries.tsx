@@ -1,75 +1,55 @@
-import { SectionHeading } from "../ui/SectionHeading";
-import { useGsap } from "../../hooks/useGsap";
-import { MQ, revealOnScroll } from "../../lib/animations";
+import { Car, Cog, FlaskConical, HeartPulse, Package, Plane, ShoppingBag, Zap, type LucideIcon } from "lucide-react";
+import { SectionHeader } from "../ui/SectionHeader";
 import { customers, engagements, industries } from "../../data/company";
 
+const icons: Record<string, LucideIcon> = {
+  Automotive: Car,
+  "Medical devices": HeartPulse,
+  "Plastics & packaging": Package,
+  "Consumer goods": ShoppingBag,
+  "Machine tools": Cog,
+  "Motor industries": Zap,
+  "R&D organisations & research institutions": FlaskConical,
+  "Aerospace & defence": Plane,
+};
+
+/** Sectors served, notable work and customers (names only; no logos are used without permission). */
 export function Industries() {
-  const ref = useGsap<HTMLElement>((mm, root) => {
-    mm.add(MQ.motion, () => {
-      revealOnScroll(root.querySelectorAll("[data-industry]"), root.querySelector("[data-industries]")!, { y: 60, stagger: 0.07 });
-      revealOnScroll(root.querySelectorAll("[data-engagement]"), root.querySelector("[data-engagements]")!, { stagger: 0.15 });
-    });
-  });
-
   return (
-    <section ref={ref} id="industries" aria-labelledby="industries-title" className="overflow-hidden bg-ink py-24 md:py-36">
-      <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <SectionHeading
-          id="industries-title"
-          index="06"
-          eyebrow="Industries & applications"
-          title="Tooling and parts for the sectors we already serve."
-        />
+    <section id="industries" aria-labelledby="industries-title" className="border-t border-line bg-white py-16 md:py-24">
+      <div className="container-page">
+        <SectionHeader id="industries-title" kicker="Industries & applications" title="Sectors we supply" />
 
-        <ul data-industries className="border-t border-paper/10">
-          {industries.map((ind, i) => (
-            <li
-              data-industry
-              key={ind.name}
-              className="group grid grid-cols-[3rem_1fr] items-baseline gap-x-4 border-b border-paper/10 py-6 md:grid-cols-[5rem_1fr_minmax(0,24rem)] md:py-8"
-            >
-              <span className="eyebrow tnum text-fog transition-colors group-hover:text-accent">{String(i + 1).padStart(2, "0")}</span>
-              <span className="font-display text-[clamp(1.75rem,5vw,4.5rem)] font-semibold leading-none tracking-[-0.04em] transition-transform duration-700 ease-(--ease-expo) group-hover:translate-x-3">
-                {ind.name}
-              </span>
-              <span className="col-start-2 mt-2 text-sm text-fog md:col-start-3 md:mt-0 md:text-right">{ind.note}</span>
-            </li>
-          ))}
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {industries.map((ind) => {
+            const Icon = icons[ind.name] ?? Cog;
+            return (
+              <li key={ind.name} className="rounded-[4px] border border-line p-5 transition-colors hover:border-brand">
+                <Icon size={26} aria-hidden className="text-brand" />
+                <p className="mt-3 font-semibold text-ink">{ind.name}</p>
+                <p className="mt-1 text-sm">{ind.note}</p>
+              </li>
+            );
+          })}
         </ul>
 
-        <div className="mt-24 md:mt-32">
-          <p className="eyebrow text-fog">Proven track record</p>
-          <div data-engagements className="mt-8 grid gap-px bg-paper/10 md:grid-cols-2">
-            {engagements.map((e) => (
-              <article data-engagement key={e.client} className="bg-coal p-8 md:p-12">
-                <p className="eyebrow text-accent">{e.sector}</p>
-                <h3 className="mt-6 text-3xl font-semibold md:text-4xl">{e.client}</h3>
-                <p className="mt-4 max-w-[52ch] text-fog">{e.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-20 border-y border-paper/10 py-8">
-        <p className="eyebrow mx-auto mb-6 max-w-[1600px] px-5 text-fog md:px-10">Customers include</p>
-        <div className="group overflow-hidden motion-reduce:hidden">
-          <div className="flex w-max [animation:marquee_40s_linear_infinite] group-hover:[animation-play-state:paused]">
-          {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
-              {customers.map((c) => (
-                <li key={c} className="flex items-center whitespace-nowrap px-8 font-display text-[clamp(1.5rem,3vw,2.75rem)] font-semibold tracking-[-0.03em] text-paper/80">
-                  {c}
-                  <span aria-hidden className="ml-16 h-2 w-2 bg-accent" />
-                </li>
-              ))}
-            </ul>
+        <h3 className="mt-14 text-xl font-bold">Track record</h3>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {engagements.map((e) => (
+            <article key={e.client} className="rounded-[4px] border border-line bg-mist p-6">
+              <p className="kicker">{e.sector}</p>
+              <h4 className="mt-2 text-lg font-bold">{e.client}</h4>
+              <p className="mt-2 text-sm">{e.text}</p>
+            </article>
           ))}
-          </div>
         </div>
-        <ul className="mx-auto hidden max-w-[1600px] flex-wrap gap-x-8 gap-y-3 px-5 font-display text-2xl font-semibold md:px-10 motion-reduce:flex">
+
+        <h3 className="mt-14 text-xl font-bold">Customers include</h3>
+        <ul className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-[4px] border border-line bg-line">
           {customers.map((c) => (
-            <li key={c}>{c}</li>
+            <li key={c} className="grid min-h-20 place-items-center bg-white px-2 text-center text-sm font-bold text-ink/80 md:text-lg">
+              {c}
+            </li>
           ))}
         </ul>
       </div>
