@@ -8,11 +8,14 @@ import { Infrastructure } from "./components/sections/Infrastructure";
 import { Quality } from "./components/sections/Quality";
 import { Industries } from "./components/sections/Industries";
 import { Contact } from "./components/sections/Contact";
+import { Faq } from "./components/sections/Faq";
+import { useReveal } from "./lib/reveal";
 
 export default function App() {
+  useReveal();
   return (
     <SmoothScroll>
-      <a href="#main" className="btn btn-primary sr-only z-[60] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      <a href="#main" className="sr-only z-[60] rounded-md bg-navy px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to content
       </a>
       <Navbar />
@@ -23,6 +26,7 @@ export default function App() {
         <Infrastructure />
         <Quality />
         <Industries />
+        <Faq />
         <Contact />
       </main>
       <Footer />

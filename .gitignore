@@ -14,3 +14,7 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Local image tools (Real-ESRGAN)
+.tools/
+web/dist-ssr/

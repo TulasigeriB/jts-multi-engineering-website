@@ -11,7 +11,7 @@ interface Props {
 /** Section heading: short kicker, plain title, optional intro paragraph. */
 export function SectionHeader({ id, kicker, title, intro, className = "" }: Props) {
   return (
-    <header className={`max-w-[760px] ${className}`}>
+    <header data-reveal className={`max-w-[760px] ${className}`}>
       <p className="kicker">{kicker}</p>
       <h2 id={id} className="mt-3 text-[clamp(1.75rem,3vw,2.375rem)] font-bold">
         {title}

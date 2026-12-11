@@ -70,7 +70,14 @@ Mr. Shivarajkumar Kammar · +91 99806 46633 · contact@jtsprecitech.com (website
 ## Gaps and conflicts to confirm
 1. Defence: the PDF says **Tier-1** vendor; the earlier brief said Tier-2. Site follows the PDF.
 2. Customers: the earlier brief added AMS and EBARA; the PDF lists neither as a customer (Ebara is the owner's former employer). Site follows the PDF.
-3. ISO 9001:2015: the 2018 milestone in the earlier brief is not in the PDF journey; the PDF only says renewal in progress.
+3. ISO 9001:2015: removed from the website at JTS management's request (Dec 2026). The PDF only says renewal in progress.
 4. No photos of the inspection room, CNC machines on your floor, or finished machined parts. These would lift the site most.
 5. No tolerances, Ra values, max part weights or material certifications are documented, so none are shown.
 6. No website domain, so canonical URL and social image URLs are left relative.
+
+## Website updates, Dec 2026
+
+- Logo and favicon from the JTS logo supplied by JTS (design/jts-logo-source.png).
+- Photos: AI-upscaled 4x with Real-ESRGAN from the PDF images (originals kept in design/originals), served as responsive WebP. Upscaling sharpens but adds no new detail; the machine catalogue images remain the PDF's exact-model pictures (official higher-resolution images of these exact models were not found on the makers' sites).
+- FAQ answers restate facts already listed above (products, capacities, machines, inspection, industries, address).
+- Enquiry form posts to FormSubmit (formsubmit.co), which emails contact@jtsprecitech.com; needs one-time activation from that inbox.

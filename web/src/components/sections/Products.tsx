@@ -7,6 +7,7 @@ import { ProductViewer } from "../ui/ProductViewer";
 import { ScrollLink } from "../ui/ScrollLink";
 import { products, supportAreas } from "../../data/capabilities";
 import { REQUIREMENT_EVENT } from "../../data/site";
+import { delay } from "../../lib/reveal";
 
 /** Product id → option in the enquiry form, so "Request a quote" preselects it. */
 export const requirementFor: Record<string, string> = {
@@ -25,22 +26,22 @@ export function Products() {
         <SectionHeader
           id="products-title"
           kicker="Products"
-          title="What we manufacture"
-          intro="Built to customer drawings and specifications, from single tools to small batches. Monthly capacities are what our current shop floor delivers."
+          title="Mould bases, moulds, dies and precision machined parts"
+          intro="Custom mould bases, plastic injection moulds, pressure die-casting dies and precision machined components, built to your drawings in our Bengaluru tool room. Monthly capacities are what our current shop floor delivers."
         />
 
         <ul className="mt-10 grid gap-6 md:grid-cols-2">
           {products.map((p, i) => (
-            <li key={p.id} id={`product-${p.id}`} className="flex flex-col overflow-hidden rounded-[4px] border border-line bg-white">
+            <li key={p.id} id={`product-${p.id}`} data-reveal style={delay(i % 2)} className="card card-hover flex flex-col overflow-hidden">
               <div className="grid grid-cols-2 gap-px bg-line">
                 {p.images.slice(0, 2).map((img) => (
-                  <Photo key={img.src} image={img} className={p.images.length === 1 ? "col-span-2" : ""} frameClassName={`${p.images.length === 1 ? "aspect-[8/3]" : "aspect-[4/3]"} !rounded-none !border-0`} />
+                  <Photo key={img.src} image={img} zoom sizes="(min-width: 768px) 300px, 50vw" className={p.images.length === 1 ? "col-span-2" : ""} frameClassName={`${p.images.length === 1 ? "aspect-[8/3]" : "aspect-[4/3]"} !rounded-none !border-0`} />
                 ))}
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <h3 className="text-xl font-bold">{p.title}</h3>
-                  <span className="tnum rounded-[3px] bg-brand-tint px-2.5 py-1 text-sm font-semibold text-brand-dark">
+                  <span className="tnum rounded-full bg-navy-tint px-3 py-1 text-sm font-semibold text-navy">
                     {p.capacity.value} {p.capacity.unit}
                   </span>
                 </div>
@@ -76,8 +77,8 @@ export function Products() {
           ))}
         </ul>
 
-        <div className="mt-12 rounded-[4px] border border-line bg-mist p-6 md:p-8">
-          <h3 className="text-lg font-bold">Also supported</h3>
+        <div data-reveal className="mt-12 rounded-xl border border-line bg-mist p-6 md:p-8">
+          <h3 className="text-lg font-bold">Also supported: tooling, trials and sub-assemblies</h3>
           <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {supportAreas.map((s) => (
               <li key={s.title}>

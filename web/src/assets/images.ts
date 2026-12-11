@@ -1,4 +1,5 @@
-// All imagery comes from the JTS company profile (PDF). Sizes are the native pixel sizes.
+// All imagery comes from the JTS company profile (PDF). Sizes are the native pixel sizes of the originals;
+// photos with upscaled variants report the size of their largest variant (same aspect ratio).
 // kind "shop" = photographed at JTS. kind "manufacturer" = machine maker's catalogue image of the installed model.
 import facilityBuilding from "./images/facility-building.webp";
 import ownerPortrait from "./images/owner-portrait.webp";
@@ -24,19 +25,44 @@ export type ImageKind = "shop" | "manufacturer";
 
 export interface ImageAsset {
   src: string;
+  /** Responsive sizes of the AI-upscaled photo (scripts/make-image-variants.mjs), when available. */
+  srcSet?: string;
   width: number;
   height: number;
   alt: string;
   kind: ImageKind;
 }
 
-const img = (src: string, width: number, height: number, alt: string, kind: ImageKind = "shop"): ImageAsset => ({
-  src,
-  width,
-  height,
-  alt,
-  kind,
-});
+// Upscaled variants: images/<name>-w<width>.webp
+const variantFiles = import.meta.glob<string>("./images/*-w*.webp", { eager: true, query: "?url", import: "default" });
+const variants: Record<string, { w: number; url: string }[]> = {};
+for (const [path, url] of Object.entries(variantFiles)) {
+  const m = /\/([^/]+)-w(\d+)\.webp$/.exec(path);
+  if (m) (variants[m[1]] ??= []).push({ w: Number(m[2]), url });
+}
+
+// Original file name, with or without the build hash ("mould-base-1.webp" or "mould-base-1-AbC12_xy.webp").
+const nameOf = (src: string) => {
+  const file = src.split("/").pop() ?? "";
+  return Object.keys(variants)
+    .filter((k) => file === `${k}.webp` || (file.startsWith(`${k}-`) && file.length === k.length + 14))
+    .sort((x, y) => y.length - x.length)[0] ?? "";
+};
+
+const img = (src: string, width: number, height: number, alt: string, kind: ImageKind = "shop"): ImageAsset => {
+  const list = (variants[nameOf(src)] ?? []).sort((x, y) => x.w - y.w);
+  if (!list.length) return { src, width, height, alt, kind };
+  const largest = list[list.length - 1];
+  const fallback = list.find((v) => v.w >= 960) ?? largest;
+  return {
+    src: fallback.url,
+    srcSet: list.map((v) => `${v.url} ${v.w}w`).join(", "),
+    width: largest.w,
+    height: Math.round((largest.w * height) / width),
+    alt,
+    kind,
+  };
+};
 
 export const images = {
   facilityBuilding: img(facilityBuilding, 502, 356, "JTS Multi Engineering Solutions works building at Rajajinagar Industrial Town, Bengaluru"),

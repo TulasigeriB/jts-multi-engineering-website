@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0B0D10"/><rect x="6" y="6" width="52" height="52" fill="none" stroke="#E0652A" stroke-width="3"/><text x="32" y="40" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#EEEDE8" text-anchor="middle">JTS</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#162E63"/>
+  <path d="M5 49 C 22 41, 44 39, 60 28 L 60 34 C 44 45, 22 47, 5 53 Z" fill="#C8102E"/>
+  <g transform="skewX(-12) translate(8 0)">
+    <text x="32" y="39" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="25" fill="#ffffff" letter-spacing="-1">JTS</text>
+  </g>
+</svg>

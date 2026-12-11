@@ -12,7 +12,6 @@ export const company = {
     "Founded in 2013 by Mr. P. Ganesh Rathinam, the facility grew from mould bases and conventional machining into an end-to-end tooling and precision machining partner.",
     "In 2026 it entered a new era as JTS Multi Engineering Solutions, led by Owner & Managing Head Mr. Shivarajkumar Kammar: proven shop-floor precision combined with expanded multi-engineering capabilities.",
   ],
-  quality: "ISO 9001:2015, renewal in progress",
 } as const;
 
 export interface Stat {
@@ -33,7 +32,7 @@ export const stats: Stat[] = [
 
 export const strengths = [
   { title: "Design input to delivery", text: "DFM review, machining, fitting, trials and inspection, all in-house." },
-  { title: "Quality system", text: "WIP, stage and final inspection. ISO 9001:2015 renewal in progress." },
+  { title: "Quality system", text: "WIP, stage and final inspection, with inspection reports sent with each delivery." },
   { title: "Location advantage", text: "Rajajinagar Industrial Town, close to Bengaluru's manufacturing hubs." },
   { title: "Expansion 2027", text: "Aluminium die casting and a Turn-Mill facility are planned." },
 ];
@@ -134,7 +133,6 @@ export const qualityControl = {
     { name: "Slip gauge set", spec: "Available" },
     { name: "Dial indicators", spec: "Available" },
   ],
-  certification: "ISO 9001:2015 certification renewal in progress.",
 };
 
 export const industries = [

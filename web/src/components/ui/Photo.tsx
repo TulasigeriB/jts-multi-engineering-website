@@ -11,14 +11,18 @@ interface PhotoProps {
   className?: string;
   frameClassName?: string;
   eager?: boolean;
+  /** Rendered width hint for responsive images, e.g. "(min-width: 1024px) 25vw, 50vw". */
+  sizes?: string;
+  /** Gentle zoom on hover. */
+  zoom?: boolean;
 }
 
 /** A real photograph with an honest label when it is the machine maker's catalogue image. */
-export function Photo({ image, caption, fit = "cover", className = "", frameClassName = "aspect-[4/3]", eager }: PhotoProps) {
+export function Photo({ image, caption, fit = "cover", className = "", frameClassName = "aspect-[4/3]", eager, sizes = "(min-width: 1024px) 33vw, 100vw", zoom }: PhotoProps) {
   const [failed, setFailed] = useState(false);
   return (
     <figure className={className}>
-      <div className={`relative overflow-hidden rounded-[4px] border border-line ${fit === "contain" ? "bg-white" : "bg-mist"} ${frameClassName}`}>
+      <div className={`relative overflow-hidden rounded-lg border border-line ${fit === "contain" ? "bg-white" : "bg-mist"} ${zoom ? "zoom-img" : ""} ${frameClassName}`}>
         {failed ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center text-sm text-muted">
             <ImageOff size={22} aria-hidden />
@@ -27,6 +31,8 @@ export function Photo({ image, caption, fit = "cover", className = "", frameClas
         ) : (
           <img
             src={image.src}
+            srcSet={image.srcSet}
+            sizes={image.srcSet ? sizes : undefined}
             width={image.width}
             height={image.height}
             alt={image.alt}
@@ -37,7 +43,7 @@ export function Photo({ image, caption, fit = "cover", className = "", frameClas
           />
         )}
         {image.kind === "manufacturer" && (
-          <span className="absolute left-2 top-2 rounded-[3px] bg-white/95 px-2 py-0.5 text-[11px] font-medium text-muted shadow-sm">Manufacturer image</span>
+          <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-medium text-muted shadow-sm">Manufacturer image</span>
         )}
       </div>
       {caption && <figcaption className="mt-2 text-sm text-muted">{caption}</figcaption>}
@@ -50,7 +56,7 @@ export function PhotoSlot({ label, className = "", frameClassName = "aspect-[4/3
   if (!showPhotoSlots) return null;
   return (
     <figure className={className}>
-      <div className={`flex flex-col items-center justify-center gap-2 rounded-[4px] border-2 border-dashed border-[#cbd0d6] bg-mist p-6 text-center ${frameClassName}`}>
+      <div className={`flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-line-strong bg-mist p-6 text-center ${frameClassName}`}>
         <Camera size={24} aria-hidden className="text-muted" />
         <span className="text-sm font-semibold text-ink">Photo to be added</span>
         <span className="max-w-[30ch] text-sm text-muted">{label}</span>

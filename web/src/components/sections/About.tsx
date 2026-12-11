@@ -3,6 +3,7 @@ import { SectionHeader } from "../ui/SectionHeader";
 import { Photo, PhotoSlot } from "../ui/Photo";
 import { images } from "../../assets/images";
 import { company, journey, leadership, roadmap, strengths } from "../../data/company";
+import { delay } from "../../lib/reveal";
 
 /** Company, leadership, milestones and the 2027 expansion. */
 export function About() {
@@ -11,17 +12,19 @@ export function About() {
       <div className="container-page">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
-            <SectionHeader id="about-title" kicker="About us" title={`A Bengaluru toolroom since ${company.established}`} />
+            <SectionHeader id="about-title" kicker="About us" title={`A Bengaluru tool room since ${company.established}`} />
             {company.overview.map((p) => (
-              <p key={p} className="mt-4 text-lg">
+              <p key={p} data-reveal className="mt-4 text-lg">
                 {p}
               </p>
             ))}
           </div>
           <ul className="grid content-start gap-4 sm:grid-cols-2">
-            {strengths.map((s) => (
-              <li key={s.title} className="rounded-[4px] border border-line bg-white p-5">
-                <CheckCircle2 size={20} aria-hidden className="text-brand" />
+            {strengths.map((s, i) => (
+              <li key={s.title} data-reveal style={delay(i)} className="card card-hover p-5">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-navy-tint">
+                  <CheckCircle2 size={20} aria-hidden className="text-navy" />
+                </span>
                 <p className="mt-3 font-semibold text-ink">{s.title}</p>
                 <p className="mt-1 text-sm">{s.text}</p>
               </li>
@@ -30,7 +33,7 @@ export function About() {
         </div>
 
         {/* Leadership */}
-        <div className="mt-14 grid gap-8 rounded-[4px] border border-line bg-white p-6 md:grid-cols-[220px_1fr] md:p-8 lg:grid-cols-[220px_1fr_1fr]">
+        <div data-reveal className="card mt-14 grid gap-8 p-6 md:grid-cols-[220px_1fr] md:p-8 lg:grid-cols-[220px_1fr_1fr]">
           <div>
             <Photo image={images.ownerPortrait} frameClassName="aspect-[259/287]" />
             <p className="mt-3 font-bold text-ink">{leadership.name}</p>
@@ -39,7 +42,7 @@ export function About() {
           <div>
             <h3 className="text-xl font-bold">Leadership</h3>
             <p className="mt-3">{leadership.intro}</p>
-            <blockquote className="mt-5 border-l-4 border-brand pl-4 text-ink">
+            <blockquote className="mt-5 border-l-4 border-navy pl-4 text-ink">
               <p>{leadership.statement}</p>
               <p className="mt-3 font-semibold">{leadership.promise}</p>
             </blockquote>
@@ -64,9 +67,9 @@ export function About() {
         {/* Milestones */}
         <h3 className="mt-14 text-xl font-bold">Milestones</h3>
         <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          {journey.map((m) => (
-            <li key={m.year} className={`rounded-[4px] border p-4 ${m.planned ? "border-dashed border-brand/50 bg-brand-tint" : "border-line bg-white"}`}>
-              <p className="tnum text-2xl font-bold text-brand">{m.year}</p>
+          {journey.map((m, i) => (
+            <li key={m.year} data-reveal style={delay(i)} className={`rounded-xl border p-4 ${m.planned ? "border-dashed border-brand/40 bg-brand-tint" : "card card-hover"}`}>
+              <p className="tnum text-2xl font-bold text-navy">{m.year}</p>
               <p className="mt-1 font-semibold text-ink">
                 {m.title}
                 {m.planned && <span className="ml-2 text-xs font-medium text-brand-dark">Planned</span>}
@@ -78,8 +81,8 @@ export function About() {
 
         {/* Expansion */}
         <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_1fr_0.9fr]">
-          {roadmap.map((r) => (
-            <div key={r.title} className="rounded-[4px] border border-line bg-white p-6">
+          {roadmap.map((r, i) => (
+            <div key={r.title} data-reveal style={delay(i)} className="card card-hover p-6">
               <p className="flex items-center gap-2 text-sm font-semibold text-brand">
                 <CalendarClock size={16} aria-hidden /> Expansion 2027
               </p>

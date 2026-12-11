@@ -2,6 +2,7 @@ import { ScanLine } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
 import { Photo, PhotoSlot } from "../ui/Photo";
 import { categories, machines, probingNote } from "../../data/machines";
+import { delay } from "../../lib/reveal";
 
 /** Machine list grouped like a plant list: CNC, tool room, boring & drilling, handling. */
 export function Infrastructure() {
@@ -11,12 +12,12 @@ export function Infrastructure() {
         <SectionHeader
           id="infra-title"
           kicker="Infrastructure"
-          title="Machines on our shop floor"
-          intro="A 5,300 sq ft shop floor with CNC machining, a tool room, jig boring and heavy-part handling."
+          title="Machines in our Bengaluru tool room"
+          intro="A 5,300 sq ft shop floor with CNC vertical machining centres, CNC turning, jig boring, surface grinding and heavy-part handling."
         />
 
-        <p className="mt-8 flex gap-3 rounded-[4px] border border-line bg-brand-tint p-4 text-sm text-ink">
-          <ScanLine size={20} aria-hidden className="shrink-0 text-brand" />
+        <p data-reveal className="mt-8 flex gap-3 rounded-xl border border-line bg-navy-tint p-4 text-sm text-ink">
+          <ScanLine size={20} aria-hidden className="shrink-0 text-navy" />
           {probingNote}
         </p>
 
@@ -24,14 +25,14 @@ export function Infrastructure() {
           const list = machines.filter((m) => m.category === c.id);
           return (
             <div key={c.id} className="mt-12">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
+              <div data-reveal className="border-b border-line pb-3">
                 <h3 className="text-xl font-bold">{c.label}</h3>
-                <p className="text-sm text-muted">{c.summary}</p>
+                <p className="mt-1 text-[15px] text-body">{c.summary}</p>
               </div>
               <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {list.map((m) => (
-                  <li key={m.id} className="flex flex-col">
-                    <Photo image={m.image} fit={m.image.kind === "manufacturer" ? "contain" : "cover"} />
+                {list.map((m, i) => (
+                  <li key={m.id} data-reveal style={delay(i)} className="card card-hover flex flex-col p-4">
+                    <Photo image={m.image} zoom sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 100vw" fit={m.image.kind === "manufacturer" ? "contain" : "cover"} />
                     <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-muted">{m.type}</p>
                     <h4 className="mt-1 text-base font-bold">{m.name}</h4>
                     <p className="mt-1 text-sm">{m.description}</p>

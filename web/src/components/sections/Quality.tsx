@@ -1,7 +1,7 @@
-import { ShieldCheck } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
 import { PhotoSlot } from "../ui/Photo";
 import { mouldRoute, processCommitment, processSteps, qualityControl } from "../../data/company";
+import { delay } from "../../lib/reveal";
 
 /** How a job runs, and how it is inspected. */
 export function Quality() {
@@ -17,8 +17,8 @@ export function Quality() {
 
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((s, i) => (
-            <li key={s.title} className="rounded-[4px] border border-line bg-white p-5">
-              <span className="tnum grid h-9 w-9 place-items-center rounded-full bg-brand text-sm font-bold text-white">{i + 1}</span>
+            <li key={s.title} data-reveal style={delay(i)} className="card card-hover p-5">
+              <span className="tnum grid h-10 w-10 place-items-center rounded-full bg-navy text-sm font-bold text-white shadow-[0_6px_16px_rgba(22,46,99,0.25)]">{i + 1}</span>
               <p className="mt-4 font-semibold text-ink">{s.title}</p>
               <p className="mt-1 text-sm">{s.text}</p>
             </li>
@@ -29,26 +29,22 @@ export function Quality() {
         </p>
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
-          <div>
-            <h3 className="text-xl font-bold">Quality control</h3>
+          <div data-reveal>
+            <h3 className="text-xl font-bold">Quality control and inspection</h3>
             <p className="mt-3">
               A {qualityControl.teamSize}-member quality team inspects every job at three stages, with inspection reports sent with each delivery.
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {qualityControl.stages.map((s) => (
-                <li key={s} className="rounded-[3px] border border-line bg-white px-3 py-1.5 text-sm font-semibold text-ink">
+                <li key={s} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-navy shadow-[var(--shadow-soft)]">
                   {s} inspection
                 </li>
               ))}
             </ul>
-            <p className="mt-6 flex gap-3 rounded-[4px] border border-line bg-white p-4 text-sm text-ink">
-              <ShieldCheck size={20} aria-hidden className="shrink-0 text-brand" />
-              {qualityControl.certification}
-            </p>
             <PhotoSlot label="Inspection area with surface plate and height gauge" className="mt-6" frameClassName="aspect-[16/9]" />
           </div>
 
-          <div className="overflow-hidden rounded-[4px] border border-line bg-white">
+          <div data-reveal style={delay(1)} className="card overflow-hidden">
             <table className="w-full text-left text-sm">
               <caption className="border-b border-line px-5 py-4 text-left text-base font-bold text-ink">Measuring instruments</caption>
               <thead className="bg-mist text-xs uppercase tracking-wide text-muted">

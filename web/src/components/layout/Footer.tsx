@@ -9,11 +9,12 @@ export function Footer() {
     <footer className="bg-navy text-[15px] text-white/75">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
-          <Logo light />
+          <span className="inline-block rounded-lg bg-white p-3">
+            <Logo className="h-14 w-auto" />
+          </span>
           <p className="mt-4 max-w-[36ch] text-sm">
             Mould bases, plastic injection moulds, die-casting dies and precision machined parts, made at {company.location}.
           </p>
-          <p className="mt-4 text-sm text-white/60">{company.quality}</p>
         </div>
 
         <nav aria-label="Footer">
@@ -46,7 +47,7 @@ export function Footer() {
           <p className="text-sm font-semibold uppercase tracking-wide text-white">Contact</p>
           <ul className="mt-4 space-y-3">
             <li className="flex gap-3">
-              <MapPin size={18} aria-hidden className="mt-0.5 shrink-0 text-[#fb923c]" />
+              <MapPin size={18} aria-hidden className="mt-0.5 shrink-0 text-[#ff6b6b]" />
               <address className="not-italic">
                 {contact.addressLines.map((l) => (
                   <span key={l} className="block">
@@ -58,14 +59,14 @@ export function Footer() {
             {contact.phones.map((p) => (
               <li key={p.href}>
                 <a href={p.href} className="flex items-center gap-3 hover:text-white">
-                  <Phone size={18} aria-hidden className="text-[#fb923c]" />
+                  <Phone size={18} aria-hidden className="text-[#ff6b6b]" />
                   <span className="tnum">{p.display}</span>
                 </a>
               </li>
             ))}
             <li>
               <a href={`mailto:${contact.email}`} className="flex items-center gap-3 break-all hover:text-white">
-                <Mail size={18} aria-hidden className="shrink-0 text-[#fb923c]" />
+                <Mail size={18} aria-hidden className="shrink-0 text-[#ff6b6b]" />
                 {contact.email}
               </a>
             </li>
@@ -77,7 +78,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {company.name}. All rights reserved.
           </p>
-          <p>3D models are illustrative. Machine images marked “Manufacturer image” are catalogue pictures of the installed models.</p>
+          <p>3D models are illustrative.</p>
         </div>
       </div>
     </footer>
