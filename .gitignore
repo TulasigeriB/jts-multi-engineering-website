@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+web/dist/
+
+# Test-browser screenshots and logs
+.playwright-mcp/
+
+# Local Claude settings (launch.json is shared on purpose)
+.claude/settings.local.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JTS Multi Engineering Solutions | Precision Tooling &amp; CNC Machining, Bengaluru</title>
+<meta name="description" content="Mould bases, plastic injection moulds, die-casting dies and precision machined components. Rajajinagar Industrial Town, Bengaluru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F9FA; --surface:#FFFFFF; --ink:#111C2D; --accent:#D95D1E; --muted:#4A5568; --line:#D8DCE3;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --pad:clamp(20px,4vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:73px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-0.02em;line-height:1.12;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,66px)}
+h2{font-size:clamp(26px,3.2vw,40px)}
+h3{font-size:19px}
+p{color:var(--muted)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{display:block;font-size:11px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;border-inline:1px solid var(--line)}
+section,footer{border-bottom:1px solid var(--line)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;z-index:99;background:var(--surface);padding:8px 12px;border:1px solid var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 22px;border:1px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);font:700 14px/1.3 var(--sans);text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover{background:var(--ink);color:#fff}
+.btn-primary{background:var(--accent);border-color:var(--accent)}
+.btn-primary:hover{background:var(--ink);border-color:var(--ink)}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:stretch;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;padding:10px 20px;border-right:1px solid var(--line);text-decoration:none}
+.mark{display:grid;place-items:center;width:42px;height:42px;background:var(--ink);color:#fff;font:700 13px var(--mono);flex:none}
+.brand b{display:block;font-size:15px;line-height:1.2;letter-spacing:-0.02em}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.links{display:flex;list-style:none;margin-right:auto}
+.links a{display:flex;align-items:center;height:100%;padding:0 14px;font-size:13px;font-weight:600;text-decoration:none;border-bottom:2px solid transparent}
+.links a:hover{border-bottom-color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:12px;padding:10px 16px;border-left:1px solid var(--line)}
+.badge{border:1px solid var(--line);background:var(--surface);padding:5px 9px;font:500 10px/1.4 var(--mono);white-space:nowrap}
+.badge span{display:block;color:var(--muted)}
+.nav-cta .btn{min-height:42px;white-space:nowrap}
+.menu-btn{display:none;margin-left:auto;border:0;border-left:1px solid var(--line);background:none;padding:0 20px;font:700 12px var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+
+/* Hero */
+.hero-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.hero-copy{padding:clamp(40px,6vw,88px) var(--pad)}
+.hero-copy h1{margin:22px 0 24px}
+.hero-copy p{max-width:62ch;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hint{display:block;margin-top:12px;font-size:12px;color:var(--muted)}
+.drawing{border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column}
+.drawing svg{width:100%;flex:1;min-height:300px;padding:24px}
+.title-block{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);font:500 11px/1.4 var(--mono)}
+.title-block div{padding:10px 16px}
+.title-block div:nth-child(odd){border-right:1px solid var(--line)}
+.title-block div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.title-block span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase}
+
+/* Cell grids: 1px gap over line colour draws the structural borders */
+.cells{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.cells>*{background:var(--surface);min-width:0}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric{padding:24px var(--pad) 28px}
+.metric strong{display:block;font:700 clamp(22px,2.6vw,32px)/1.2 var(--mono);color:var(--accent);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.metric b{display:block;font-size:13px}
+.metric small{color:var(--muted);font-size:12px}
+
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:end;padding:clamp(40px,5vw,72px) var(--pad) 32px}
+.head h2{margin-top:14px}
+
+/* Capabilities */
+.card{padding:32px var(--pad);display:flex;flex-direction:column;gap:14px}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.num{font:700 13px var(--mono)}
+.cap{font:700 12px var(--mono);color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin-top:auto}
+.tags li{border:1px solid var(--line);padding:3px 8px;font:500 11px var(--mono)}
+
+/* Machinery table */
+.table-wrap{border-top:1px solid var(--line);background:var(--surface)}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:14px 18px;text-align:left;vertical-align:top}
+tr>:first-child{border-left:0}
+tr>:last-child{border-right:0}
+thead th{background:var(--bg);border-top:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child>*{border-bottom:0}
+tbody th[scope=rowgroup]{width:24%;font-size:14px}
+td.spec{font:500 13px/1.6 var(--mono);font-variant-numeric:tabular-nums}
+td.name{font-weight:600}
+
+/* Quality */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.flow div{background:var(--surface);padding:14px;font-weight:700;font-size:14px}
+.flow span{display:block;font:500 11px var(--mono);color:var(--muted)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--line)}
+.split>div:first-child{padding:32px var(--pad);border-right:1px solid var(--line)}
+.team{font:700 56px/1 var(--mono);color:var(--accent);margin-bottom:10px}
+.specs{list-style:none;background:var(--surface)}
+.specs li{display:flex;justify-content:space-between;gap:16px;padding:13px var(--pad);border-bottom:1px solid var(--line)}
+.specs li:last-child{border-bottom:0}
+.specs b{font-size:14px}
+.specs span{font:500 13px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Track record */
+.sector{padding:26px 24px}
+.sector h3{font-size:16px;margin-bottom:8px}
+.sector p{font-size:13px}
+.c5{grid-template-columns:2fr 2fr 1fr 1fr 1fr}
+.band{padding:18px var(--pad);border-top:1px solid var(--line)}
+.clients{grid-template-columns:repeat(6,minmax(0,1fr));list-style:none}
+.clients li{display:grid;place-items:center;min-height:84px;padding:12px;text-align:center;font-weight:700;font-size:15px}
+.clients li.fill{background:var(--bg)}
+
+/* Timeline */
+.timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;border-top:1px solid var(--line);background:var(--surface)}
+.timeline li{position:relative;padding:64px 18px 28px;border-left:1px solid var(--line)}
+.timeline li:first-child{border-left:0}
+.timeline li::before{content:"";position:absolute;left:0;right:-1px;top:30px;height:1px;background:var(--ink)}
+.timeline li::after{content:"";position:absolute;left:18px;top:24px;width:13px;height:13px;background:var(--ink)}
+.timeline li.active::after{background:var(--accent)}
+.timeline li.planned::after{background:var(--surface);border:2px solid var(--accent)}
+.timeline li.planned::before{background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 10px)}
+.timeline time{display:block;font:700 22px var(--mono);margin-bottom:8px}
+.timeline p{font-size:13px}
+.timeline strong{color:var(--ink)}
+.status{display:inline-block;margin-bottom:6px;border:1px solid var(--ink);padding:1px 6px;font:700 10px var(--mono);text-transform:uppercase}
+
+/* RFQ */
+.steps{list-style:none}
+.steps li{padding:22px 24px;font-weight:700}
+.steps span{display:block;font:500 12px var(--mono);color:var(--muted);margin-bottom:6px}
+.rfq{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);border-top:1px solid var(--line)}
+form{background:var(--surface);padding:32px var(--pad);border-right:1px solid var(--line)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);font:500 16px var(--sans)}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+textarea{resize:vertical}
+[aria-invalid=true]{border-color:var(--ink);border-width:2px}
+.drop{position:relative;border:1px dashed var(--muted);background:var(--bg);padding:28px 16px;text-align:center}
+.drop.over{border-style:solid;border-color:var(--ink);background:var(--surface)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%}
+.drop:focus-within{outline:2px solid var(--ink)}
+.drop b{display:block}
+.drop small{font:500 12px var(--mono);color:var(--muted)}
+#fileList{list-style:none}
+#fileList li{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-top:0;padding:8px 12px;font:500 12px var(--mono);overflow-wrap:anywhere}
+#fileList button{border:0;background:none;font:700 12px var(--sans);text-decoration:underline;cursor:pointer;color:var(--ink)}
+.msg{margin-top:16px;border:1px solid var(--ink);padding:14px 16px;font-size:14px;white-space:pre-line}
+.msg:empty{display:none}
+form .btn{width:100%;margin-top:22px}
+.contact{padding:32px 28px;font-style:normal}
+.contact h3{margin:14px 0 4px}
+.contact p{font-size:13px}
+.contact dl{margin-top:22px;border-top:1px solid var(--line)}
+.contact dt{margin-top:18px}
+.contact dd{font:500 14px/1.8 var(--mono);overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px var(--pad);font-size:12px;color:var(--muted)}
+
+@media (max-width:1199px){
+  .menu-btn{display:block}
+  .nav{flex-wrap:wrap}
+  .links,.nav-cta{display:none}
+  header.open .links{display:block;width:100%;border-top:1px solid var(--line)}
+  header.open .links a{padding:13px 20px;border-bottom:1px solid var(--line)}
+  header.open .nav-cta{display:flex;width:100%;border-left:0;justify-content:space-between;flex-wrap:wrap;padding:14px 20px}
+  header.open{max-height:100vh;overflow:auto}
+  .brand{border-right:0;flex:1 1 0;min-width:0;min-height:72px}
+}
+@media (max-width:960px){
+  .hero-top,.head,.split,.rfq{grid-template-columns:minmax(0,1fr)}
+  .drawing{border-left:0;border-top:1px solid var(--line)}
+  .split>div:first-child,form{border-right:0;border-bottom:1px solid var(--line)}
+  .c4,.c5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c5>:last-child{grid-column:1/-1}
+  .clients{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .clients li.fill{display:none}
+  .clients li:nth-child(11){grid-column:span 2}
+  .timeline{grid-template-columns:minmax(0,1fr)}
+  .timeline li{border-left:0;padding:22px var(--pad) 22px 64px}
+  .timeline li::before{left:30px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .timeline li::after{left:24px;top:30px}
+  .timeline li.planned::before{background:repeating-linear-gradient(180deg,var(--ink) 0 5px,transparent 5px 10px)}
+}
+@media (max-width:640px){
+  .wrap{border-inline:0}
+  .c2,.c5,.fields,.flow{grid-template-columns:minmax(0,1fr)}
+  .metric{padding:20px 16px}
+  thead{position:absolute;left:-9999px}
+  table,tbody,tr,th,td{display:block;width:100%}
+  th,td{border:0;padding:8px var(--pad)}
+  tbody th[scope=rowgroup]{width:100%;background:var(--bg);border-block:1px solid var(--line);padding-block:12px}
+  td.spec{padding-top:0;padding-bottom:16px}
+  .brand small{display:none}
+  .actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* "Download Capability Profile" prints this layout */
+@media print{
+  @page{size:A4;margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11px;background:#fff}
+  header .links,.nav-cta,.menu-btn,.actions,.hint,.drawing,.steps,form,.skip{display:none!important}
+  header{position:static}
+  .hero-top,.rfq,.head,.split{grid-template-columns:minmax(0,1fr)}
+  .c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .timeline{grid-template-columns:repeat(3,minmax(0,1fr))}
+  h1{font-size:30px}
+  h2{font-size:20px}
+  .hero-copy,.head{padding-block:18px}
+  .card,tr,.timeline li,.specs li,.contact{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="top">
+  <nav class="wrap nav" aria-label="Primary">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">JTS</span>
+      <span><b>JTS Multi Engineering Solutions</b><small>Bengaluru</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="links" id="navLinks">
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="#machinery">Machinery</a></li>
+      <li><a href="#quality">Quality</a></li>
+      <li><a href="#track-record">Track Record</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+    </ul>
+    <div class="nav-cta">
+      <div class="badge">ISO 9001:2015<span>(Renewal in Progress)</span></div>
+      <a class="btn btn-primary" href="#rfq">Request RFQ</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+
+<section aria-labelledby="hero-title">
+  <div class="hero-top">
+    <div class="hero-copy">
+      <span class="eyebrow">Bengaluru, India · Est. 2013</span>
+      <h1 id="hero-title">Precision Tooling &amp; CNC Machining. Practical Partnership.</h1>
+      <p>Building on a precision tooling legacy established in 2013, led by Owner &amp; Managing Head <strong>Mr. Shivarajkumar Kammar</strong> at Rajajinagar Industrial Town. Manufacturers of precision mould bases, plastic injection moulds, die-casting dies, and precision machined components.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#rfq">Submit 2D/3D Drawing for Feasibility</a>
+        <button class="btn" type="button" id="profileBtn">Download Capability Profile</button>
+      </div>
+      <span class="hint">The profile opens your print dialog. Choose “Save as PDF”.</span>
+    </div>
+    <div class="drawing">
+      <svg viewBox="0 0 400 360" role="img" aria-label="Schematic plan view of a mould base with four guide pillars and a central cavity">
+        <g fill="none" stroke="#111C2D" stroke-width="1.5">
+          <rect x="60" y="50" width="280" height="250"/>
+          <rect x="120" y="105" width="160" height="140"/>
+          <circle cx="200" cy="175" r="44"/><circle cx="200" cy="175" r="20"/>
+          <circle cx="90" cy="80" r="15"/><circle cx="310" cy="80" r="15"/><circle cx="90" cy="270" r="15"/><circle cx="310" cy="270" r="15"/>
+          <circle cx="90" cy="80" r="7"/><circle cx="310" cy="80" r="7"/><circle cx="90" cy="270" r="7"/><circle cx="310" cy="270" r="7"/>
+        </g>
+        <g stroke="#4A5568" stroke-width=".75" fill="none">
+          <path stroke-dasharray="12 4 2 4" d="M200 36V314M44 175H356"/>
+          <path d="M60 44V18M340 44V18M60 26H340M54 50H28M54 300H28M36 50V300"/>
+          <path d="M60 26l9-3v6zM340 26l-9-3v6zM36 50l-3 9h6zM36 300l-3-9h6z" fill="#4A5568"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="11" fill="#111C2D" text-anchor="middle">
+          <text x="200" y="20">A</text><text x="24" y="179">B</text>
+          <text x="200" y="338">PLAN VIEW · MOULD BASE (SCHEMATIC)</text>
+        </g>
+      </svg>
+      <div class="title-block">
+        <div><span>Plate material</span>C45 · P20</div>
+        <div><span>Die steel</span>H13 hot-work</div>
+        <div><span>Surface grinding</span>Up to 1,000 mm</div>
+        <div><span>Probing</span>Renishaw</div>
+      </div>
+    </div>
+  </div>
+  <div class="cells c4">
+    <div class="metric"><strong>5,300 sq ft</strong><b>Shop Floor</b><small>Rajajinagar Industrial Town</small></div>
+    <div class="metric"><strong>3 + 1</strong><b>3 VMCs + 1 CNC</b><small>Turning (with Renishaw Tool Probing)</small></div>
+    <div class="metric"><strong>20 / mo</strong><b>Mould Base Capacity</b><small>2-plate, 3-plate, hot-runner-ready</small></div>
+    <div class="metric"><strong>3–4 / mo</strong><b>Injection Moulds &amp; Die-Casting Dies</b><small>Through to trials</small></div>
+  </div>
+</section>
+
+<section id="capabilities" aria-labelledby="cap-title">
+  <div class="head">
+    <div><span class="eyebrow">Core Products &amp; Capabilities</span><h2 id="cap-title">What we manufacture</h2></div>
+    <p>Four product lines, each with a stated monthly capacity.</p>
+  </div>
+  <div class="cells c2">
+    <article class="card">
+      <div class="card-top"><span class="num">01</span><span class="cap">Up to 20 / month</span></div>
+      <h3>Mould Bases</h3>
+      <p>2-plate, 3-plate, and hot-runner-ready bases (C45, P20); VMC milled, surface ground (1,000 mm), jig-bored guide alignment.</p>
+      <ul class="tags"><li>C45</li><li>P20</li><li>VMC</li><li>Jig bored</li></ul>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="num">02</span><span class="cap">3–4 / month</span></div>
+      <h3>Plastic Injection Moulds</h3>
+      <p>Single &amp; multi-cavity, side-core &amp; lifter moulds; end-to-end DFM review, machining, fitting, and T1 trials.</p>
+      <ul class="tags"><li>Multi-cavity</li><li>Side-core</li><li>Lifter</li><li>T1 trials</li></ul>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="num">03</span><span class="cap">3–4 / month</span></div>
+      <h3>Die-Casting Dies</h3>
+      <p>Pressure die-casting dies for aluminium &amp; zinc (H13 hot-work die steels); die inserts, core pins, slides, cooling, and die trials.</p>
+      <ul class="tags"><li>H13</li><li>Aluminium</li><li>Zinc</li><li>Die trials</li></ul>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="num">04</span><span class="cap">2–3 batch lots / month</span></div>
+      <h3>Precision Machined Parts</h3>
+      <p>Small-batch components, jigs, assembly fixtures, and aerospace/UAV sub-assemblies with stage-wise inspection.</p>
+      <ul class="tags"><li>Jigs</li><li>Fixtures</li><li>UAV sub-assemblies</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="machinery" aria-labelledby="mach-title">
+  <div class="head">
+    <div><span class="eyebrow">Shop-Floor Equipment</span><h2 id="mach-title">Equipment &amp; capacity matrix</h2></div>
+    <p>Check your part envelope against the machine travels before you send a drawing.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Process</th><th scope="col">Equipment</th><th scope="col">Capacity / Specification</th></tr></thead>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="3">CNC Vertical Machining</th><td class="name">AWEA BM1020</td><td class="spec">1030 × 600 × 600 mm · Renishaw probe</td></tr>
+        <tr><td class="name">BFW Vayu BMV 51 TC24</td><td class="spec">800 × 500 × 500 mm · 24-tool ATC · Renishaw probe</td></tr>
+        <tr><td class="name">EUMACH CNC VMC</td><td class="spec">800 × 500 × 500 mm</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup">CNC Turning</th><td class="name">Ace Super Jobber 500 LM</td><td class="spec">Up to 3,500 rpm</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="2">Jig Boring &amp; Radial Drilling</th><td class="name">Oerlikon Jig Borer</td><td class="spec">Large plates &amp; mould bases</td></tr>
+        <tr><td class="name">Raboma Radial Drill</td><td class="spec">Large plates &amp; mould bases</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="3">Surface Grinding &amp; Tool Room</th><td class="name">Surface Grinders (3 nos)</td><td class="spec">Up to 1,000 mm</td></tr>
+        <tr><td class="name">Manford &amp; Fintek DRO Milling</td><td class="spec">2 nos</td></tr>
+        <tr><td class="name">Material handling</td><td class="spec">Hydraulic mobile crane &amp; magnetic lifter</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="quality" aria-labelledby="qa-title">
+  <div class="head">
+    <div><span class="eyebrow">Quality Assurance &amp; Metrology</span><h2 id="qa-title">Inspection at every stage</h2></div>
+    <p>Dedicated <strong>3-member quality team</strong> executing <strong>WIP → Stage → Final</strong> inspection.</p>
+  </div>
+  <div class="split">
+    <div>
+      <div class="team">3</div>
+      <h3>Member quality team</h3>
+      <div class="flow">
+        <div><span>01</span>WIP</div>
+        <div><span>02</span>Stage</div>
+        <div><span>03</span>Final</div>
+      </div>
+    </div>
+    <ul class="specs" aria-label="Inspection lab equipment">
+      <li><b>Surface Plate</b><span>1000 × 600 mm</span></li>
+      <li><b>Digital Height Gauges</b><span>500 &amp; 600 mm</span></li>
+      <li><b>Bore Gauges</b><span>Up to 150 mm</span></li>
+      <li><b>Micrometers</b><span>Up to 200 mm</span></li>
+      <li><b>Vernier Calipers</b><span>Up to 600 mm</span></li>
+      <li><b>Slip Gauge Set</b><span>Reference set</span></li>
+      <li><b>Dial Indicators</b><span>Setup &amp; checking</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="track-record" aria-labelledby="track-title">
+  <div class="head">
+    <div><span class="eyebrow">Proven Track Record</span><h2 id="track-title">Sectors and customers</h2></div>
+    <p>Tooling and machining support across five sectors.</p>
+  </div>
+  <div class="cells c5">
+    <div class="sector"><h3>Aerospace &amp; UAV Systems</h3><p>Drone motor &amp; UAV development with <strong>Mecwin Technologies</strong>.</p></div>
+    <div class="sector"><h3>Defence &amp; Scientific Research</h3><p>Tier-2 defence vendor &amp; public research university support.</p></div>
+    <div class="sector"><h3>Automotive</h3></div>
+    <div class="sector"><h3>Medical</h3></div>
+    <div class="sector"><h3>Packaging</h3></div>
+  </div>
+  <div class="band"><span class="eyebrow">Customers</span></div>
+  <ul class="cells clients">
+    <li>AMS</li><li>EBARA</li><li>MacPro</li><li>Healthium</li><li>Omni Matrix</li><li>Mecwin</li>
+    <li>Komtech Plastic</li><li>G Plast</li><li>CNH Moulds</li><li>TAFE</li><li>LECS</li><li class="fill" aria-hidden="true"></li>
+  </ul>
+</section>
+
+<section id="roadmap" aria-labelledby="road-title">
+  <div class="head">
+    <div><span class="eyebrow">2013–2027 Journey</span><h2 id="road-title">Where we started, and the 2027 expansion</h2></div>
+    <p>Solid nodes are milestones reached. The outlined node is planned.</p>
+  </div>
+  <ol class="timeline">
+    <li><time datetime="2013">2013</time><p>Founded by Mr. P. Ganesh Rathinam.</p></li>
+    <li><time datetime="2015">2015</time><p>Tool-room setup.</p></li>
+    <li><time datetime="2018">2018</time><p>Die-casting dies &amp; ISO 9001:2015.</p></li>
+    <li><time datetime="2021">2021</time><p>CNC &amp; Renishaw probing expansion.</p></li>
+    <li class="active"><time datetime="2026">2026</time><p>Takeover &amp; rebrand under Mr. Shivarajkumar Kammar.</p></li>
+    <li class="planned"><time datetime="2027">2027</time><span class="status">Planned</span><p><strong>In-House Aluminium Pressure Die Casting</strong> &amp; <strong>Turn-Mill Facility</strong>.</p></li>
+  </ol>
+</section>
+
+<section id="rfq" aria-labelledby="rfq-title">
+  <div class="head">
+    <div><span class="eyebrow">Request for Quotation</span><h2 id="rfq-title">Send us your drawing</h2></div>
+    <p>Four transparent steps from drawing to production.</p>
+  </div>
+  <ol class="cells c4 steps">
+    <li><span>01</span>Drawing Review</li>
+    <li><span>02</span>Feasibility Check</li>
+    <li><span>03</span>Schedule Alignment</li>
+    <li><span>04</span>First Article / T1 &amp; Production</li>
+  </ol>
+  <div class="rfq">
+    <form id="rfqForm" novalidate>
+      <div class="fields">
+        <div><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required></div>
+        <div><label for="company">Company *</label><input id="company" name="company" autocomplete="organization" required></div>
+        <div><label for="email">Work email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="full">
+          <label for="product">Requirement</label>
+          <select id="product" name="product">
+            <option>Mould Base</option><option>Plastic Injection Mould</option><option>Die-Casting Die</option><option>Precision Machined Parts</option><option>Other</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="files">2D/3D CAD files</label>
+          <div class="drop" id="drop">
+            <b>Drop files here or click to browse</b>
+            <small>STEP · STP · IGES · IGS · DXF · PDF</small>
+            <input id="files" type="file" multiple accept=".step,.stp,.iges,.igs,.dxf,.pdf">
+          </div>
+          <ul id="fileList" aria-live="polite"></ul>
+        </div>
+        <div><label for="material">Material / Heat-treat spec *</label><input id="material" name="material" placeholder="e.g. H13, 46–48 HRC" required></div>
+        <div><label for="lot">Target lot size *</label><input id="lot" name="lot" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 50" required></div>
+        <div class="full"><label for="lead">Required lead time *</label><input id="lead" name="lead" placeholder="e.g. 6 weeks" required></div>
+        <div class="full"><label for="notes">Notes</label><textarea id="notes" name="notes" rows="4" placeholder="Tolerances, surface finish, other details"></textarea></div>
+      </div>
+      <button class="btn btn-primary" type="submit" id="submitBtn">Prepare RFQ Email</button>
+      <span class="hint" id="formHint">This opens a draft in your email app. Attach your CAD files to the draft before sending.</span>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+
+    <address class="contact">
+      <span class="eyebrow">Direct Contact</span>
+      <h3>Mr. Shivarajkumar Kammar</h3>
+      <p>Owner &amp; Managing Head<br>~20 yrs SCM &amp; Manufacturing leadership<br>IIT Guwahati &amp; IPSCMI USA credentials</p>
+      <dl>
+        <dt class="eyebrow">Phone</dt>
+        <dd><a href="tel:+919686456414">+91 96864 56414</a><br><a href="tel:+919980646633">+91 99806 46633</a></dd>
+        <dt class="eyebrow">Email</dt>
+        <dd><a href="mailto:shivarajsourceindia@gmail.com">shivarajsourceindia@gmail.com</a></dd>
+        <dt class="eyebrow">Works</dt>
+        <dd>#10, 4th Cross, 4th Main,<br>Rajajinagar Industrial Town,<br>Bengaluru – 560010</dd>
+      </dl>
+    </address>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <span>© <span id="year">2026</span> JTS Multi Engineering Solutions</span>
+  <span>ISO 9001:2015 (Renewal in Progress)</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script>
+(function () {
+  // Set to a form-handling URL (accepting multipart POST) to send RFQs and files directly.
+  // While empty, the form drafts an email instead.
+  var FORM_ENDPOINT = "";
+  var RFQ_EMAIL = "shivarajsourceindia@gmail.com";
+  var ALLOWED = /\.(step|stp|iges|igs|dxf|pdf)$/i;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var header = document.querySelector("header");
+  var menu = document.querySelector(".menu-btn");
+  function setMenu(open) {
+    header.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", open);
+    menu.textContent = open ? "Close" : "Menu";
+  }
+  menu.addEventListener("click", function () { setMenu(!header.classList.contains("open")); });
+  header.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+
+  $("year").textContent = new Date().getFullYear();
+  $("profileBtn").addEventListener("click", function () { window.print(); });
+
+  var form = $("rfqForm"), input = $("files"), drop = $("drop"), list = $("fileList"), msg = $("msg");
+  var files = [];
+
+  if (FORM_ENDPOINT) {
+    $("submitBtn").textContent = "Submit RFQ";
+    $("formHint").textContent = "Your details and files are sent with this form.";
+  }
+
+  function size(n) { return n < 1048576 ? Math.ceil(n / 1024) + " KB" : (n / 1048576).toFixed(1) + " MB"; }
+
+  function render() {
+    list.textContent = "";
+    files.forEach(function (f, i) {
+      var li = document.createElement("li"), s = document.createElement("span"), b = document.createElement("button");
+      s.textContent = f.name + " · " + size(f.size);
+      b.type = "button";
+      b.textContent = "Remove";
+      b.setAttribute("aria-label", "Remove " + f.name);
+      b.addEventListener("click", function () { files.splice(i, 1); render(); });
+      li.append(s, b);
+      list.appendChild(li);
+    });
+  }
+
+  function addFiles(incoming) {
+    var rejected = [];
+    Array.from(incoming).forEach(function (f) {
+      if (!ALLOWED.test(f.name)) { rejected.push(f.name); return; }
+      var dup = files.some(function (x) { return x.name === f.name && x.size === f.size; });
+      if (!dup) files.push(f);
+    });
+    msg.textContent = rejected.length ? "Not added (unsupported format): " + rejected.join(", ") : "";
+    render();
+  }
+
+  input.addEventListener("change", function () { addFiles(input.files); input.value = ""; });
+  ["dragenter", "dragover"].forEach(function (t) {
+    drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave", "drop"].forEach(function (t) {
+    drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function (e) { addFiles(e.dataTransfer.files); });
+  // Stop a near-miss drop from navigating away and losing the form
+  ["dragover", "drop"].forEach(function (t) { window.addEventListener(t, function (e) { e.preventDefault(); }); });
+
+  form.addEventListener("input", function (e) {
+    if (e.target.checkValidity && e.target.checkValidity()) e.target.removeAttribute("aria-invalid");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var invalid = [];
+    form.querySelectorAll("input:not([type=file]),select,textarea").forEach(function (el) {
+      if (el.required) el.value = el.value.trim();
+      if (el.checkValidity()) el.removeAttribute("aria-invalid");
+      else { el.setAttribute("aria-invalid", "true"); invalid.push(el); }
+    });
+    if (invalid.length) {
+      msg.textContent = "Please complete or correct: " + invalid.map(function (el) {
+        return el.labels[0].textContent.replace(" *", "");
+      }).join(", ") + ".";
+      invalid[0].focus();
+      return;
+    }
+
+    var data = new FormData(form);
+
+    if (FORM_ENDPOINT) {
+      files.forEach(function (f) { data.append("files", f, f.name); });
+      var btn = $("submitBtn");
+      btn.disabled = true;
+      msg.textContent = "Sending…";
+      fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          form.reset(); files = []; render();
+          msg.textContent = "RFQ sent.";
+        })
+        .catch(function () { msg.textContent = "The RFQ could not be sent. Please email " + RFQ_EMAIL + "."; })
+        .finally(function () { btn.disabled = false; });
+      return;
+    }
+
+    var body = [
+      "Name: " + data.get("name"),
+      "Company: " + data.get("company"),
+      "Email: " + data.get("email"),
+      "Phone: " + (data.get("phone") || "-"),
+      "Requirement: " + data.get("product"),
+      "Material / Heat-treat: " + data.get("material"),
+      "Target lot size: " + data.get("lot"),
+      "Lead time: " + data.get("lead"),
+      "Notes: " + (data.get("notes") || "-"),
+      "",
+      "CAD files to attach: " + (files.length ? files.map(function (f) { return f.name; }).join(", ") : "none selected")
+    ].join("\r\n");
+
+    window.location.href = "mailto:" + RFQ_EMAIL +
+      "?subject=" + encodeURIComponent("RFQ: " + data.get("product") + " - " + data.get("company")) +
+      "&body=" + encodeURIComponent(body);
+
+    msg.textContent = "Your RFQ is not sent yet. Send the draft from your email app" +
+      (files.length ? " after attaching: " + files.map(function (f) { return f.name; }).join(", ") : "") +
+      ".\nIf no draft opened, email " + RFQ_EMAIL + ".";
+  });
+})();
+</script>
+</body>
+</html>
