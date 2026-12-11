@@ -167,10 +167,9 @@ export const contact = {
   person: "Mr. Shivarajkumar Kammar",
   role: "Owner & Managing Head",
   phones: [
-    { display: "+91 96864 56414", href: "tel:+919686456414" },
     { display: "+91 99806 46633", href: "tel:+919980646633" },
   ],
-  email: "shivarajsourceindia@gmail.com",
+  email: "contact@jtsprecitech.com",
   addressLines: ["#10, 4th Cross, 4th Main", "Rajajinagar Industrial Town", "Bengaluru 560010, India"],
   mapUrl:
     "https://www.google.com/maps/search/?api=1&query=" +

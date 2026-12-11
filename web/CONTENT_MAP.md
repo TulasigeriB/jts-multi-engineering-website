@@ -60,7 +60,7 @@ Customers: MacPro, Healthium, Omni Matrix, Mecwin, Komtech Plastic, G Plast, CNH
 Aluminium pressure die casting (die design, die making and casting under one roof; shorter lead times, faster die trials). Turn-Mill facility (turned and milled in one setup; accuracy, concentricity, shorter cycle times; automotive, industrial, defence components).
 
 ## 11. Contact [3, 17]
-Mr. Shivarajkumar Kammar · +91 96864 56414 · +91 99806 46633 · shivarajsourceindia@gmail.com · #10, 4th Cross, 4th Main, Rajajinagar Industrial Town, Bengaluru – 560010.
+Mr. Shivarajkumar Kammar · +91 99806 46633 · contact@jtsprecitech.com (website contact, updated Dec 2026; the profile lists +91 96864 56414, +91 99806 46633 and a Gmail address) · #10, 4th Cross, 4th Main, Rajajinagar Industrial Town, Bengaluru – 560010.
 
 ## Images
 - Real shop/company photos: building [1], owner portrait [3], Manford, Fintek, surface grinder [5], Oerlikon, Raboma, handling bay [6], 7 mould/die photos [8–10]. Largest is 852 px wide.
